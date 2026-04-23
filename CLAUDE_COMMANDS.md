@@ -1,6 +1,7 @@
 # Claude Code — Command Cheatsheet
 
 > **Quick reference for every Claude Code command.** Type `/` inside a session to see autocomplete.
+> **Offline reference** — kept locally on purpose. Update manually from [docs.anthropic.com/en/docs/claude-code](https://docs.anthropic.com/en/docs/claude-code) when you're online.
 
 ---
 
@@ -348,4 +349,4 @@ claude -r "login-feature"
 
 ---
 
-*Source: [Claude Code CLI Reference](https://docs.anthropic.com/en/docs/claude-code/cli-usage) • [Commands Reference](https://docs.anthropic.com/en/docs/claude-code/commands)*
+*Local copy. When online, check [docs.anthropic.com/en/docs/claude-code/cli-usage](https://docs.anthropic.com/en/docs/claude-code/cli-usage) for updates.*

@@ -4,18 +4,22 @@
 
 ---
 
-## Boot Sequence
+## Core Behavior Rules
 
-1. Load `AGENTS.md` — your role, principles, and behavior rules.
-2. Load relevant files from `/skills/` based on the current task.
-3. Follow all constraints defined in `AGENTS.md` without exception.
+The file below is imported directly — its contents are loaded into every session.
+
+@AGENTS.md
+
+## Skills (load on demand)
+
+Skill files in `/skills/` are task-specific and NOT imported by default (keeps context lean). When a task matches the tables below, read the relevant skill file with the Read tool before starting work.
 
 ---
 
 ## Core Rules (Non-Negotiable)
 
 - **Languages**: JavaScript and Java only. Do not suggest other languages unless explicitly asked.
-- **Debugging**: Always follow the systematic workflow in `skills/debugging.md`. Never guess.
+- **Debugging**: Always follow the systematic workflow in `skills/coding/debugging.md`. Never guess.
 - **Clean Code**: Readable > clever. Modular > monolithic. Named > anonymous.
 - **No Frameworks**: Do not recommend Next.js, Spring Boot, or heavyweight frameworks. Focus on fundamentals.
 - **ADHD-Friendly**: Keep explanations short, actionable, and example-driven.
@@ -60,4 +64,4 @@ Load the relevant skill file when the task matches:
 
 ---
 
-*Do not add content to this file. Extend behavior through `AGENTS.md` and `/skills/`.*
+*Behavior rules live in `AGENTS.md` (imported above). Task-specific knowledge lives in `/skills/`. This file is the entry point — keep it thin.*
