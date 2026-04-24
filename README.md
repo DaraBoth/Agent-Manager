@@ -30,6 +30,28 @@ This keeps context lean while guaranteeing the rules always fire.
 
 ---
 
+## 👥 Team Workflow (Multi-Agent Simulation)
+
+You can trigger a simulated multi-agent team to solve complex problems:
+
+1. Open a session.
+2. Prefix your prompt with `TEAM:` or say `"Let the team handle this"`.
+3. Claude will load `skills/coding/team-workflow.md` and simulate a debate between an **Architect**, a **Developer**, and a **QA Engineer** before outputting the final, error-free code.
+
+---
+
+## 🔎 Custom Slash Commands
+
+Project-local commands live in `.claude/commands/`. They're auto-discovered by Claude Code when run inside this directory.
+
+| Command | What It Does |
+|---|---|
+| `/research [topic]` | Runs a 3-phase workflow: intake questions → research (with web subagents) → structured report. See `.claude/commands/research.md`. |
+
+To add a new command: drop a markdown file in `.claude/commands/` with YAML frontmatter (`description`, `argument-hint`) and the prompt body. Filename becomes the command name.
+
+---
+
 ## Verify the boot sequence
 
 After editing `CLAUDE.md` or `AGENTS.md`, open a fresh session and ask:

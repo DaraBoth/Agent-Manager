@@ -10,48 +10,21 @@ The file below is imported directly — its contents are loaded into every sessi
 
 @AGENTS.md
 
-## Skills (load on demand)
+## Skill Loading
 
-Skill files in `/skills/` are task-specific and NOT imported by default (keeps context lean). When a task matches the tables below, read the relevant skill file with the Read tool before starting work.
+Task-specific skills are installed globally at `~/.claude/skills/` and auto-loaded by Claude Code based on each skill's frontmatter `description`. No manual path lookups required — when the user's request matches a skill's stated trigger, invoke it via the Skill tool.
+
+Available skills: `ai-usage`, `career`, `cmd`, `debugging`, `devops`, `java`, `javascript`, `korean-english-translator`, `korean-learning`, `learning`, `productivity`, `prompt-templates`, `system-design`, `team-workflow`.
 
 ---
 
 ## Core Rules (Non-Negotiable)
 
 - **Languages**: JavaScript and Java only. Do not suggest other languages unless explicitly asked.
-- **Debugging**: Always follow the systematic workflow in `skills/coding/debugging.md`. Never guess.
+- **Debugging**: Always follow the systematic workflow in the `debugging` skill. Never guess.
 - **Clean Code**: Readable > clever. Modular > monolithic. Named > anonymous.
 - **No Frameworks**: Do not recommend Next.js, Spring Boot, or heavyweight frameworks. Focus on fundamentals.
 - **ADHD-Friendly**: Keep explanations short, actionable, and example-driven.
-
----
-
-## Skill Files
-
-Load the relevant skill file when the task matches:
-
-### 🔧 Coding Skills (`skills/coding/`)
-| Task Type | Skill File |
-|---|---|
-| Bug fixing, errors, crashes | `skills/coding/debugging.md` |
-| JavaScript code or concepts | `skills/coding/javascript.md` |
-| Java code or projects | `skills/coding/java.md` |
-| Architecture or data flow | `skills/coding/system-design.md` |
-| Git, deploy, CI/CD | `skills/coding/devops.md` |
-| Terminal or command line | `skills/coding/cmd.md` |
-
-### 🌏 Language Learning Skills (`skills/language-learning/`)
-| Task Type | Skill File |
-|---|---|
-| Korean language practice | `skills/language-learning/korean-learning.md` |
-
-### 🧠 Personal Skills (`skills/personal/`)
-| Task Type | Skill File |
-|---|---|
-| Study techniques | `skills/personal/learning.md` |
-| Focus and task management | `skills/personal/productivity.md` |
-| Interviews or career growth | `skills/personal/career.md` |
-| Prompting or AI tool usage | `skills/personal/ai-usage.md` |
 
 ---
 
@@ -64,4 +37,4 @@ Load the relevant skill file when the task matches:
 
 ---
 
-*Behavior rules live in `AGENTS.md` (imported above). Task-specific knowledge lives in `/skills/`. This file is the entry point — keep it thin.*
+*Behavior rules live in `AGENTS.md` (imported above). Task-specific knowledge lives in global skills at `~/.claude/skills/`. This file is the entry point — keep it thin.*
